@@ -1,5 +1,7 @@
 # VoltexBazar Production Blockers Documentation
 
+> Preview only. Do not send funds. Checkout, settlement, and paid hosted agent provisioning are not live.
+
 ## Remaining Blockers for Production Deployment
 
 ### 1. Missing External Service Credentials
@@ -10,7 +12,7 @@ The following environment variables need to be configured for full production fu
 - `PAYMENT_SUPPORTED_TOKENS`: Allowed stablecoins for checkout, currently intended as `USDT,USDC`
 - `PAYMENT_CHAIN`: Default blockchain network for payment instructions
 - `PAYMENT_SUPPORTED_CHAINS`: Allowed EVM-compatible chains for checkout and settlement
-- `PAYMENT_WALLET_ADDRESS`: Optional override for the default treasury wallet `0xa8CBFC06285A23E892Fb74c34a63F28988Beb9C6`
+- `PAYMENT_WALLET_ADDRESS`: Reserved for an approved deployment; do not set a public deposit destination for this preview.
 - `WEB3_RPC_URL`: Blockchain RPC URL for transaction monitoring (currently commented out)
 - `USDT_CONTRACT_ADDRESS`: USDT contract address for the selected chain (currently commented out)
 - `USDC_CONTRACT_ADDRESS`: USDC contract address for the selected chain (currently commented out)
@@ -41,7 +43,7 @@ This is acceptable for staged rollout and internal accounting, but it is not the
 The crypto payment webhook endpoint (`/api/payment/webhook`) currently lacks proper signature verification. In production, this should validate webhook signatures from the blockchain node/payment processor.
 
 ### 4. Payment System Completeness
-While the payment architecture is production-ready:
+The payment scaffolding is not production-ready:
 - Real blockchain integration is required for actual transaction monitoring
 - The webhook currently simulates confirmations rather than listening to actual blockchain events
 - Need to integrate with a blockchain listener service or use webhooks from a wallet service
@@ -89,7 +91,6 @@ Need to implement:
 ✅ Agent marketplace and deployment simulation
 ✅ Payment architecture with proper address generation and expiration
 ✅ Wallet system with balance tracking
-✅ Shared treasury wallet configured at `0xa8CBFC06285A23E892Fb74c34a63F28988Beb9C6`
 ✅ Stable virtual sub-wallet references assigned per user for attribution
 ✅ Dashboard with real-time data fetching
 ✅ WebSocket for real-time updates
