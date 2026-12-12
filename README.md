@@ -7,10 +7,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg?style=flat-square)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&style=flat-square)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript&style=flat-square)](https://typescriptlang.org)
-[![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg?style=flat-square)]()
+[![Status](https://img.shields.io/badge/Status-Preview-orange.svg?style=flat-square)]()
 [![Part of](https://img.shields.io/badge/Voltex%20Network-FCRI-purple.svg?style=flat-square)](https://fcri.science)
 
-**Deploy AI agents without becoming an infrastructure engineer.**
+**Try plug-and-play agent workflows without becoming an infrastructure engineer.**
+
+> **Preview only. Do not send funds.** Workflows are demos. Paid checkout, automatic subscription activation, and hosted agent provisioning are not live.
 
 [Architecture](#architecture) · [Payment Flow](#payment-architecture) · [Quick Start](#quick-start) · [Stack](#stack)
 
@@ -30,10 +32,8 @@ VoltexBazar is the AI agent marketplace inside the Voltex Network — built for 
 Operator                     VoltexBazar Platform
   |                                |
   ├── Browse agents ──────────────▶ Marketplace
-  ├── Deploy agent ───────────────▶ Checkout flow
-  ├── Pay with USDT/USDC ─────────▶ Crypto payment
-  ├── Monitor operations ─────────▶ Dashboard
-  └── Manage billing ─────────────▶ Wallet + billing
+  ├── Try a workflow ─────────────▶ Template demo
+  └── Review the result ──────────▶ Preview workspace
 ```
 
 ### Frontend (`/src`)
@@ -60,24 +60,13 @@ server/src/
 
 ## Payment Architecture
 
-VoltexBazar uses a shared treasury wallet with virtual sub-wallet references per user:
-
-1. User requests deposit address → assigned a unique sub-reference under treasury
-2. On-chain confirmation detected via webhook
-3. Balance credited to user account
-4. Agent subscription activated
-
-Supported tokens: USDT (ERC-20), USDC (ERC-20) on EVM chains.
-
-**Treasury wallet:** `0xa8CBFC06285A23E892Fb74c34a63F28988Beb9C6`
+Payments and subscription activation are not available in the preview. The repository contains experimental stablecoin payment scaffolding, not a live checkout or a deposit destination. Do not use any address from example configuration or Git history. See [production blockers](PRODUCTION_BLOCKERS.md) for the remaining work.
 
 ## Stack
 
 **Frontend:** Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Socket.io
 
 **Backend:** Node.js · Express · Prisma ORM · PostgreSQL · JWT auth
-
-**Payments:** USDT / USDC on EVM chains
 
 **Infra:** Docker Compose · Nginx · PM2 · systemd
 
@@ -104,7 +93,6 @@ docker-compose up
 ```env
 # Frontend (.env.local)
 NEXT_PUBLIC_API_URL=http://localhost:4000
-NEXT_PUBLIC_TREASURY_WALLET=0xa8CBFC06285A23E892Fb74c34a63F28988Beb9C6
 
 # Backend (server/.env)
 DATABASE_URL=postgresql://user:pass@localhost:5432/voltexbazar
